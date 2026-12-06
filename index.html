@@ -472,3 +472,21 @@ var GEM_PEAK = new Date("2026-12-14T14:00:00Z"); /* 7:30 PM IST, 14 Dec 2026 */
 var PLANETS = [
   {name:"Venus", sym:"V", color:"#f2d38a", when:"Before dawn · south-east", mag:"−4.9 to −4.6", gear:"Naked eye", text:"The brightest thing in the sky after the Moon — so bright people mistake it for a plane. It reached its greatest brilliance on 29 Nov and still rules the pre-dawn sky. Look east before sunrise, low over the rooftops.", find:"Face south-east, about an hour before sunrise. It is the one light that does not twinkle."},
   {name:"Saturn", sym:"S", color:"#e8c98a", when:"Evening · about halfway up, south", mag:"+0.6 to +0.7", gear:"Naked eye / telescope for rings", text:"The evening planet. A steady pale-yellow light, high in the south after dark, up until after midnight. Through even a small telescope its rings are a thin sliver — tilted only about 6° from edge-on this month.", find:"Look south at nightfall. On 17–18 Dec the Moon sits right beside it — the Moon is your signpost."},
+  {name:"Jupiter", sym:"J", color:"#f6eeda", when:"Late evening · east-north-east", mag:"−2.2 to −2.4", gear:"Naked eye / binoculars for moons", text:"The brightest white light in the late-evening east, in Leo near the star Regulus. Rises around 10:30 PM early in the month, by 8:30 PM on New Year’s Eve. Binoculars held steady show its four big moons as tiny dots in a line.", find:"Face east-north-east after 10 PM. Find Regulus, Leo’s brightest star — Jupiter is the steady white light about 3–4° from it."},
+  {name:"Mars", sym:"M", color:"#e08a5a", when:"Late evening · east-north-east", mag:"+0.4 to −0.1", gear:"Naked eye", text:"The planet to follow this month. It gets about 60% brighter across December as Earth closes in on it — from 176 million km away to 138 million. Its orange-red colour is unmistakable next to white Jupiter.", find:"Rises just after Jupiter, in the same part of the sky. Look for the orange light; the Moon passes it on 27–28 Dec."}
+];
+
+var EVENTS = [
+  {d:"2026-12-09", t:"New Moon", s:"The darkest night of the month — the Moon is gone, so faint stars and the Milky Way show best. The perfect night for a first look at the winter constellations.", tag:"Darkest sky"},
+  {d:"2026-12-13", t:"Geminids — first peak night", s:"The shower’s broad maximum begins. Look east after 9 PM; the radiant in Gemini climbs all night. The thin crescent Moon sets around 9 PM, leaving a dark sky.", tag:"Meteor shower"},
+  {d:"2026-12-14", t:"Geminids — peak night", s:"Maximum at 7:30 PM IST, up to 150 meteors an hour under a dark sky. Best hours 1–4 AM on the 14th, and again midnight–3 AM on the 15th. This is the night.", tag:"Peak · don’t miss"},
+  {d:"2026-12-17", t:"Moon meets Saturn", s:"The first-quarter Moon sits just below and to the left of Saturn in the south after sunset. If the 17th is cloudy, the 18th gives you a second chance, Moon to Saturn’s right.", tag:"Moon + planet"},
+  {d:"2026-12-21", t:"Winter solstice", s:"The longest night of the year in the northern hemisphere — astronomical winter begins. The Sun is at its lowest, so the night is at its longest. Use it.", tag:"Longest night"},
+  {d:"2026-12-21", t:"Moon visits the Pleiades", s:"After dark on solstice night, the Moon glides past the Seven Sisters — that tiny dipper-shaped cluster in Taurus. Binoculars turn seven stars into dozens.", tag:"Moon + cluster"},
+  {d:"2026-12-23", t:"Full Cold Supermoon", s:"The biggest full Moon of the decade, low in the east around sunset. Beautiful — but so bright it washes out faint stars. A Moon night, not a meteor night.", tag:"Supermoon"},
+  {d:"2026-12-24", t:"Christmas Eve — Moon + Gemini", s:"The bright Moon sits near the Gemini twins in the early evening. Castor and Pollux, the twin stars, stand just above it.", tag:"Moon + stars"},
+  {d:"2026-12-27", t:"Moon meets Jupiter", s:"Late at night, look east: the waning Moon rises with bright white Jupiter a few degrees to its lower left, with Mars and Regulus nearby.", tag:"Moon + planet"},
+  {d:"2026-12-28", t:"Moon meets Mars", s:"The next night the Moon has slid over to reddish Mars. Two nights, two planets, one Moon — the easiest planet-spotting of the month.", tag:"Moon + planet"}
+];
+
+var CONSTELLATIONS = [
