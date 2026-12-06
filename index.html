@@ -332,7 +332,7 @@ footer{margin-top:64px;border-top:1px solid var(--line-soft);padding:28px 0 40px
 
     <section id="events">
       <div class="sec-head"><span class="sec-num">02</span><h2>December's sky, day by day</h2></div>
-      <p class="sec-sub">Every date worth stepping outside for, from tonight to New Year's Eve. Tap “Remind me” and SkyKit keeps the date on this device — no account, no notifications service, just your own list.</p>
+      <p class="sec-sub">Every date worth stepping outside for, from tonight to New Year's Eve. Tap "Remind me" and SkyKit keeps the date on this device — no account, no notifications service, just your own list.</p>
       <div class="rule"></div>
       <div class="timeline" id="eventSpine"></div>
     </section>
@@ -495,3 +495,21 @@ var CONSTELLATIONS = [
   {name:"Taurus & the Pleiades", best:"Best: evening · east, high by 10 PM", short:"A tiny dipper of seven stars — the Seven Sisters — riding on the Bull's back, next to the orange eye, Aldebaran.", steps:["Face east and find Orion's Belt first.","Follow the Belt up and to the right: the next bright orange star is Aldebaran, the Bull's eye.","Just past Aldebaran, look for a tiny tight cluster of stars, like a miniature dipper — the Pleiades.","Through binoculars the cluster explodes: dozens of blue-white stars where your eyes saw six or seven."], tip:"The Moon glides right past the Pleiades on solstice night, 21 Dec — a ready-made signpost."},
   {name:"Leo, the Lion", best:"Best: late night · east, high before dawn", short:"A backwards question-mark of stars — the Sickle — with bright Regulus at its base. Jupiter lives here this month.", steps:["Face east after 10 PM and look for a backwards question mark of stars.","The bright star at the bottom of the question mark is Regulus, the Lion's heart.","Jupiter is the steady white light about 3–4° from Regulus — the brightest thing in that patch of sky.","Mars sits a few degrees east of Jupiter, a smaller orange light."], tip:"Leo rises earlier every night through December — by New Year's Eve it is well up by 9:30 PM."},
   {name:"Ursa Major, the Great Bear", best:"Best: all night · north, low in December evenings", short:"The Plough — seven stars shaped like a saucepan — never sets from Bengaluru's latitude. Its two end stars point to the Pole Star.", steps:["Face north and look low, about a third of the way up the sky.","Find seven stars in a saucepan shape: four for the bowl, three for the handle.","Take the two stars at the bowl's far edge and draw a line up, about five bowl-lengths.","The bright-ish star at the end of that line is Polaris, the Pole Star — it barely moves all night."], tip:"In December evenings the Plough hangs low in the north-east. It climbs higher as the night goes on."},
+  {name:"Cassiopeia, the Queen", best:"Best: evening · north, high overhead", short:"Five bright stars in a clear W shape, riding high in the north on December evenings. The easiest way to find the north sky.", steps:["Face north after dark and look high — almost overhead.","Find five bright stars making a wide W (or M, depending on the hour).","Cassiopeia sits opposite the Plough across the Pole Star: if you know one, you can find the other.","Between Cassiopeia and the Plough sits the faint smudge of the Andromeda Galaxy — binoculars, dark sky, patience."], tip:"The W is on its side in the early evening and stands upright later — it wheels around the Pole Star all night."}
+];
+
+var ESCAPES = [
+  {name:"Nandi Hills", dist:"~60 km · ~1.5 hr drive", text:"The classic Bengaluru stargazing hill. Climb above the city haze and the Milky Way shows on a clear winter night. Go on a weekday; weekends are crowded.", sky:"Sky: noticeably darker than the city — Geminids easily visible."},
+  {name:"Savandurga", dist:"~50 km · ~1.5 hr drive", text:"Asia's largest single-rock formation, west of the city. Open ground at the base gives a wide horizon — good for watching a whole shower, not just one patch.", sky:"Sky: dark to the west; city glow sits behind you to the east."},
+  {name:"Chikkamagaluru", dist:"~250 km · ~5 hr drive", text:"A proper weekend trip. Coffee-estate homestays, cool clear air at altitude, and some of the darkest skies within a day's drive of Bengaluru.", sky:"Sky: genuinely dark — the Milky Way's dust lanes show to the naked eye."},
+  {name:"Coorg (Madikeri)", dist:"~265 km · ~5.5 hr drive", text:"Hill air, low light pollution, and homestays that let you lie on the lawn at midnight. Best paired with a Geminid peak night or the supermoon.", sky:"Sky: dark and steady — great for binoculars and first telescope nights."}
+];
+
+var GEAR = [
+  {name:"Just your eyes", price:"₹0 — start here", hot:false, items:["The Moon's phases and craters at the edge","All four December planets, by colour and steadiness","The Geminids — no optics needed at all","Orion, the Pleiades, the Milky Way from a dark hill","What it can't do: Saturn's rings, Jupiter's moons, faint galaxies"]},
+  {name:"Binoculars 7×50 or 10×50", price:"₹2,500–₹6,000 indicative", hot:true, items:["Jupiter's four big moons in a line","The Pleiades explode from 7 stars into dozens","The Orion Nebula's glow and the Andromeda Galaxy's smudge","Craters along the Moon's terminator line","Hold them steady — lean on a wall or lie back; a cheap tripod adapter helps"]},
+  {name:"A small telescope", price:"₹12,000–₹30,000 indicative", hot:false, items:["Saturn's rings — the moment that hooks everyone","Jupiter's cloud bands and the Great Red Spot on a steady night","The Moon in jaw-dropping detail, crater by crater","Star clusters resolve into hundreds of separate points","Buy only after a few binocular nights — know what you love first"]}
+];
+
+var GUIDES = [
+  {q:"Why do stars twinkle but planets don't?", a:"Starlight is a pinpoint. As it crosses kilometres of churning air, it gets bent this way and that, so the point seems to flicker. Planets are tiny discs, not points — light from across the disc averages out, so they shine steady. That's the whole trick: twinkle = star, steady = planet."},
