@@ -364,3 +364,63 @@ footer{margin-top:64px;border-top:1px solid var(--line-soft);padding:28px 0 40px
 
     <section id="constellations">
       <div class="sec-head"><span class="sec-num">04</span><h2>Find it in the sky</h2></div>
+      <p class="sec-sub">Six signposts that are up this month. Tap any card for the step-by-step: where to stand, which way to face, and what to hop from.</p>
+      <div class="rule"></div>
+      <div class="const-rail" id="constGrid"></div>
+    </section>
+
+    <section id="escapes">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Dark-sky escapes near Bengaluru</h2></div>
+      <p class="sec-sub">City lights wash out all but the brightest stars. An hour’s drive out, the Milky Way shows up. Drive times are indicative — check the road before you go, and never stargaze alone on an empty hilltop at 2 AM.</p>
+      <div class="rule"></div>
+      <div class="grid4" id="escapeGrid"></div>
+    </section>
+
+    <section id="logsec">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Your stargazing log</h2></div>
+      <p class="sec-sub">Every night you look up, write it down. The log is yours alone, saved on this device — and the streak counts the nights you actually went out.</p>
+      <div class="rule"></div>
+      <div class="log-split">
+        <div class="card">
+          <h3>Log a night</h3>
+          <p class="small muted">Add tonight, or any night you remember.</p>
+          <div class="field"><label for="logDate">Date</label><input type="date" id="logDate" value="2026-12-06"></div>
+          <div class="field"><label for="logPlace">Where did you watch from?</label><input type="text" id="logPlace" placeholder="e.g. Terrace, BTM Layout" maxlength="60"></div>
+          <div class="field"><label for="logSaw">What did you see?</label><input type="text" id="logSaw" placeholder="e.g. Orion, Jupiter, 12 Geminids" maxlength="90"></div>
+          <div class="field"><label for="logMeteors">Meteors counted</label><input type="number" id="logMeteors" min="0" max="999" value="0"></div>
+          <button class="btn" id="addLog" type="button" style="width:100%;margin-top:18px">Add to my log</button>
+          <p class="tiny faint" style="margin-top:12px" id="streakLine">—</p>
+        </div>
+        <div class="card">
+          <h3>Nights so far <span class="small muted" id="logCount"></span></h3>
+          <div id="logList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gear">
+      <div class="sec-head"><span class="sec-num">07</span><h2>What you actually need</h2></div>
+      <p class="sec-sub">Start with nothing. Spend only when you know what you love looking at. Prices are indicative street prices in India, December 2026.</p>
+      <div class="rule"></div>
+      <div class="gear3" id="gearGrid"></div>
+    </section>
+
+    <section id="guides">
+      <div class="sec-head"><span class="sec-num">08</span><h2>Plain-words guides</h2></div>
+      <p class="sec-sub">The six questions everyone asks the first time they look up on purpose.</p>
+      <div class="rule"></div>
+      <div id="guideList"></div>
+    </section>
+  </div>
+
+  <div class="band">
+    <img src="skykit-flatlay.webp" alt="Stargazing kit laid out on a wooden table — brass binoculars, star chart, flask, red torch and notebook" onerror="this.style.display='none'">
+    <div class="veil2"></div>
+    <div class="q">
+      <h2>“The sky is the one screen that never asks anything of you.”</h2>
+      <p>Pack the flask, take the red torch, give your eyes twenty quiet minutes. The Geminids will do the rest — one streak every half-minute at the peak, free, over your own terrace.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
