@@ -694,3 +694,72 @@ function renderBring(){
   }
 }
 function renderConsts(){
+  $("constGrid").innerHTML = CONSTELLATIONS.map(function(c, i){
+    return '<article class="ccard" data-const="'+i+'" tabindex="0" role="button" aria-label="How to find '+esc(c.name)+'">'+
+    '<div class="sketch">'+constSketch(i)+'</div><h3>'+esc(c.name)+'</h3><div class="best">'+esc(c.best)+'</div><p>'+esc(c.short)+'</p></article>';
+  }).join("");
+  var cards = document.querySelectorAll(".ccard");
+  for(var i=0;i<cards.length;i++){
+    cards[i].addEventListener("click", function(){ openSheet(+this.getAttribute("data-const")); });
+    cards[i].addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openSheet(+this.getAttribute("data-const")); } });
+  }
+}
+function constSketch(i){
+  var dots = [
+    [[20,60],[45,30],[70,55],[95,25],[120,60],[145,35]],
+    [[30,30],[60,55],[95,25],[125,50]],
+    [[40,60],[70,25],[100,55],[130,30],[150,60]],
+    [[30,65],[55,30],[85,50],[115,25],[140,55]],
+    [[25,55],[55,30],[90,50],[120,30],[145,55],[70,70]],
+    [[30,40],[60,65],[90,35],[120,60],[150,40]]
+  ][i] || [[30,40],[90,40]];
+  var s = '<svg width="170" height="70" viewBox="0 0 170 70" aria-hidden="true">';
+  for(var k=0;k<dots.length-1;k++){
+    s += '<line x1="'+dots[k][0]+'" y1="'+dots[k][1]+'" x2="'+dots[k+1][0]+'" y2="'+dots[k+1][1]+'" stroke="#e8a33d" stroke-width="1" opacity=".55"/>';
+  }
+  for(var j=0;j<dots.length;j++){
+    s += '<circle cx="'+dots[j][0]+'" cy="'+dots[j][1]+'" r="'+(j===0?4:3)+'" fill="#f6eeda"/>';
+  }
+  return s + '</svg>';
+}
+function openSheet(i){
+  var c = CONSTELLATIONS[i];
+  $("sheetTitle").textContent = c.name;
+  $("sheetBest").textContent = c.best;
+  $("sheetBody").innerHTML = "<p style='color:var(--ink-dim);font-size:14.5px'>"+esc(c.short)+"</p><ol>" +
+    c.steps.map(function(s){ return "<li>"+esc(s)+"</li>"; }).join("") + "</ol>" +
+    "<div class='tip'><b>Tip:</b> "+esc(c.tip)+"</div>";
+  $("sheet").classList.add("show");
+}
+function renderEscapes(){
+  $("escapeGrid").innerHTML = ESCAPES.map(function(e){
+    return '<article class="ecard"><h3>'+esc(e.name)+'</h3><div class="dist">'+esc(e.dist)+'</div><p>'+esc(e.text)+'</p><div class="sky">'+esc(e.sky)+'</div></article>';
+  }).join("");
+}
+function renderGear(){
+  $("gearGrid").innerHTML = GEAR.map(function(g){
+    return '<article class="gcard'+(g.hot?" hot":"")+'">'+(g.hot?'<span class="pill" style="margin-bottom:10px">Best place to start</span>':"")+
+    '<h3>'+esc(g.name)+'</h3><div class="price">'+esc(g.price)+'</div><ul>'+
+    g.items.map(function(it){ return "<li>"+esc(it)+"</li>"; }).join("") + "</ul></article>";
+  }).join("");
+}
+function renderGuides(){
+  $("guideList").innerHTML = GUIDES.map(function(g, i){
+    return '<div class="acc" data-acc="'+i+'"><button type="button" aria-expanded="false"><span>'+esc(g.q)+'</span><span class="chev">+</span></button><div class="body"><p>'+esc(g.a)+'</p></div></div>';
+  }).join("");
+  var btns = document.querySelectorAll(".acc button");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      var acc = this.parentElement;
+      var open = acc.classList.toggle("open");
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+}
+function logTotals(){
+  var total = 0, nights = state.logs.length;
+  for(var i=0;i<state.logs.length;i++) total += (+state.logs[i].meteors || 0);
+  return {total:total, nights:nights};
+}
+function streakDays(){
+  var set = {};
