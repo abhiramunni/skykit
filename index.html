@@ -840,3 +840,65 @@ function drawStars(){
 
 /* ================= toast / coach / intro ================= */
 function toast(msg){
+  var el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+var COACH = [
+  {t:"Welcome to SkyKit", x:"SkyKit tells you what is in tonight's sky over Bengaluru — the Moon, the planets, and the Geminids — in plain words, no jargon."},
+  {t:"Count meteors, keep a log", x:"On meteor nights, tap the big button every time you see a streak. Save the night to your log and watch your streak grow."},
+  {t:"Everything stays on your device", x:"Reminders, your log, your packing list — all saved in this browser. Nothing is uploaded, and there is no account to make."}
+];
+var coachStep = 0;
+function showCoach(step){
+  coachStep = step;
+  $("coachTitle").textContent = COACH[step].t;
+  $("coachText").textContent = COACH[step].x;
+  var dots = document.querySelectorAll("#coach .steps i");
+  for(var i=0;i<dots.length;i++) dots[i].classList.toggle("on", i <= step);
+  $("coachNext").textContent = step === COACH.length-1 ? "Start looking up" : "Next";
+  $("coach").classList.add("show");
+}
+function hideCoach(){ $("coach").classList.remove("show"); }
+function dismissIntro(){
+  $("intro").classList.add("hide");
+  if(!state.seen){ state.seen = true; save(); setTimeout(function(){ showCoach(0); }, 500); }
+}
+
+/* ================= events wiring ================= */
+function wire(){
+  $("introSkip").addEventListener("click", function(e){ e.stopPropagation(); dismissIntro(); });
+  $("intro").addEventListener("click", dismissIntro);
+  $("intro").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); dismissIntro(); } });
+  setTimeout(function(){ if(!$("intro").classList.contains("hide")) dismissIntro(); }, state.seen ? 1200 : 4200);
+  $("tourBtn").addEventListener("click", function(){ showCoach(0); });
+  $("coachNext").addEventListener("click", function(){
+    if(coachStep < COACH.length-1) showCoach(coachStep+1); else hideCoach();
+  });
+  $("coachSkip").addEventListener("click", hideCoach);
+  $("coach").addEventListener("click", function(e){ if(e.target === this) hideCoach(); });
+  $("sheetClose").addEventListener("click", function(){ $("sheet").classList.remove("show"); });
+  $("sheet").addEventListener("click", function(e){ if(e.target === this) $("sheet").classList.remove("show"); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ $("sheet").classList.remove("show"); hideCoach(); } });
+
+  $("meteorTap").addEventListener("click", function(){
+    renderCounter();
+    state.tonight++;
+    save();
+    $("meteorCount").textContent = state.tonight;
+    var n = state.tonight;
+    toast(n === 1 ? "One down — keep watching." : n + " meteors tonight. Nice.");
+  });
+  $("resetNight").addEventListener("click", function(){
+    state.tonight = 0; save(); $("meteorCount").textContent = "0"; toast("Counter reset.");
+  });
+  $("saveNight").addEventListener("click", function(){
+    if(state.tonight <= 0){ toast("Count at least one meteor first."); return; }
+    var t = todayStr();
+    var place = "Terrace / home";
+    state.logs.unshift({id:"u"+Date.now(), date:t, place:place, saw:"Geminids — counted with SkyKit", meteors:state.tonight, sample:false});
+    state.tonight = 0; save(); renderLog(); renderCounter();
+    toast("Night saved to your log.");
+    var el = $("logsec"); if(el && el.scrollIntoView) { try{ el.scrollIntoView({behavior:"smooth"}); }catch(e){} }
