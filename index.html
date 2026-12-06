@@ -158,3 +158,46 @@ section{margin-top:56px}
 .ecard .dist{font-size:12.5px;color:var(--gold);font-weight:600;margin:4px 0 8px}
 .ecard p{font-size:13.5px;color:var(--ink-dim)}
 .ecard .sky{margin-top:12px;font-size:12.5px;color:var(--ink-faint)}
+.ecard .sky b{color:var(--ink-dim)}
+/* log */
+.log-split{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line-soft);border-radius:18px;padding:20px}
+.card h3{font-size:19px;color:var(--cream);margin-bottom:4px}
+.field{margin-top:14px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-dim);margin-bottom:6px;letter-spacing:.03em}
+.field input,.field select,.field textarea{width:100%;background:#1a1005;border:1px solid var(--line-soft);border-radius:10px;color:var(--ink);padding:11px 12px;font-size:14.5px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.log-item{display:flex;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+.log-item:last-child{border-bottom:none}
+.log-meteors{flex:none;width:58px;text-align:center;background:rgba(232,163,61,.1);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+.log-meteors b{display:block;font-family:'Fraunces',serif;font-size:21px;color:var(--gold);line-height:1}
+.log-meteors span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.log-item h4{font-size:15.5px;color:var(--cream)}
+.log-item p{font-size:13.5px;color:var(--ink-dim);margin-top:2px}
+.log-item .del{margin-left:auto;background:none;border:none;color:var(--ink-faint);font-size:18px;line-height:1;padding:4px}
+.log-item .del:hover{color:#e08a7a}
+.empty{color:var(--ink-faint);font-size:14px;padding:18px 4px;text-align:center}
+/* gear */
+.gear3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gcard{background:var(--panel);border:1px solid var(--line-soft);border-radius:18px;padding:20px}
+.gcard.hot{border-color:var(--gold);background:linear-gradient(160deg,#2e1f0d,#221505)}
+.gcard h3{font-size:19px;color:var(--cream)}
+.gcard .price{font-size:13px;color:var(--gold);font-weight:700;margin:4px 0 10px}
+.gcard ul{list-style:none}
+.gcard li{font-size:14px;color:var(--ink-dim);padding:7px 0 7px 24px;position:relative;border-bottom:1px solid var(--line-soft)}
+.gcard li:last-child{border-bottom:none}
+.gcard li:before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+/* guides */
+.acc{border:1px solid var(--line-soft);border-radius:14px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+.acc button{width:100%;background:none;border:none;text-align:left;padding:16px 18px;font-size:15.5px;font-weight:600;color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.acc button .chev{color:var(--gold);font-size:18px;transition:transform .25s;flex:none}
+.acc.open button .chev{transform:rotate(45deg)}
+.acc .body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc.open .body{max-height:340px}
+.acc .body p{padding:0 18px 16px;font-size:14px;color:var(--ink-dim)}
+/* flatlay band */
+.band{margin-top:64px;border-radius:22px;overflow:hidden;position:relative;min-height:300px;display:flex;align-items:center}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
+.band .veil2{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,14,7,.88) 0%,rgba(22,14,7,.45) 60%,rgba(22,14,7,.15) 100%)}
+.band .q{position:relative;z-index:2;padding:34px;max-width:560px}
+.band .q h2{font-size:clamp(26px,4vw,36px);color:var(--cream)}
