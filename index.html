@@ -424,3 +424,51 @@ footer{margin-top:64px;border-top:1px solid var(--line-soft);padding:28px 0 40px
 
   <footer>
     <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="logo" style="font-size:20px">SkyKit</div>
+          <p class="disclaimer">SkyKit is a personal stargazing companion. Moon phases are computed from the standard synodic-month formula; planet positions and shower dates are for December 2026, Bengaluru (13.0° N, 77.6° E), cross-checked against NASA, EarthSky and the IMO. Meteor rates are best-case dark-sky figures — from a lit city terrace, expect far fewer. Drive times are indicative. Everything you log stays in this browser (localStorage) — nothing leaves your device.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:210px">
+          <button class="btn ghost small" id="copySummary" type="button">Copy my sky summary</button>
+          <button class="btn ghost small" id="removeSamples" type="button">Remove sample entries</button>
+          <button class="btn danger small" id="eraseAll" type="button">Erase everything</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div id="coach" role="dialog" aria-modal="true" aria-label="Quick tour">
+  <div class="coach-card">
+    <h3 id="coachTitle">Welcome to SkyKit</h3>
+    <p id="coachText">—</p>
+    <div class="steps"><i class="on"></i><i></i><i></i></div>
+    <div class="coach-row">
+      <button class="btn ghost small" id="coachSkip" type="button">Skip tour</button>
+      <button class="btn small" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Constellation details">
+  <div class="sheet-card">
+    <h3 id="sheetTitle">—</h3>
+    <div class="best" id="sheetBest">—</div>
+    <div id="sheetBody"></div>
+    <button class="btn" id="sheetClose" type="button" style="width:100%;margin-top:18px">Got it — back to the sky</button>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= SkyKit — data ================= */
+var SYNODIC = 29.530588853;
+var EPOCH_JD = 2451550.26; /* new moon, 6 Jan 2000 18:14 UTC */
+var GEM_PEAK = new Date("2026-12-14T14:00:00Z"); /* 7:30 PM IST, 14 Dec 2026 */
+
+var PLANETS = [
+  {name:"Venus", sym:"V", color:"#f2d38a", when:"Before dawn · south-east", mag:"−4.9 to −4.6", gear:"Naked eye", text:"The brightest thing in the sky after the Moon — so bright people mistake it for a plane. It reached its greatest brilliance on 29 Nov and still rules the pre-dawn sky. Look east before sunrise, low over the rooftops.", find:"Face south-east, about an hour before sunrise. It is the one light that does not twinkle."},
+  {name:"Saturn", sym:"S", color:"#e8c98a", when:"Evening · about halfway up, south", mag:"+0.6 to +0.7", gear:"Naked eye / telescope for rings", text:"The evening planet. A steady pale-yellow light, high in the south after dark, up until after midnight. Through even a small telescope its rings are a thin sliver — tilted only about 6° from edge-on this month.", find:"Look south at nightfall. On 17–18 Dec the Moon sits right beside it — the Moon is your signpost."},
