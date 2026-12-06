@@ -259,3 +259,63 @@ footer{margin-top:64px;border-top:1px solid var(--line-soft);padding:28px 0 40px
   </svg>
   <h1>SkyKit</h1>
   <div class="tag">Look up · Bengaluru</div>
+  <p class="sub">Tonight’s Moon, the planets, and the year’s best meteor shower — explained in plain words.</p>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="introSkip">Tap to skip</button>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#top" aria-label="SkyKit home">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#241809" stroke="#e8a33d" stroke-width="2"/><circle cx="40" cy="26" r="11" fill="#e8a33d"/><circle cx="36" cy="23" r="9" fill="#241809"/><circle cx="18" cy="44" r="2" fill="#f6eeda"/><circle cx="24" cy="50" r="1.4" fill="#f6eeda"/></svg>
+      SkyKit
+    </a>
+    <div class="top-right">
+      <span class="chip" id="topChip">Tonight · <b id="topMoon">—</b></span>
+      <button class="btn ghost small" id="tourBtn" type="button">Take the tour</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img class="bg" src="skykit-hero.webp" alt="A December night sky over the Nandi Hills near Bengaluru — Milky Way, meteors and a crescent moon above two stargazers" onerror="this.style.display='none'">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="veil"></div>
+    <div class="hero-in">
+      <span class="pill"><span class="dot live"></span> Geminids active now · Dec 4–20</span>
+      <h1>The year’s best meteor shower is <em>this week.</em></h1>
+      <p class="lede">Up to 150 shooting stars an hour on the night of Dec 13–14 — and a thin crescent moon that sets early, so the sky stays dark. Here’s everything to see tonight, and how to watch it from Bengaluru.</p>
+    </div>
+  </div>
+
+  <div class="tonight">
+    <div class="tonight-card" id="tonightCard">
+      <div class="moon-dial">
+        <svg viewBox="0 0 132 132" id="moonSvg" role="img" aria-label="Moon phase diagram">
+          <circle cx="66" cy="66" r="58" fill="#241809" stroke="#e8a33d" stroke-width="1.5"/>
+          <path id="moonLit" fill="#e8a33d" d=""/>
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#e8a33d" stroke-width="1.5"/>
+        </svg>
+        <div class="ph" id="moonPhase">—</div>
+        <div class="il" id="moonIllum">—</div>
+      </div>
+      <div class="tonight-body">
+        <h2 id="tonightTitle">Tonight over Bengaluru</h2>
+        <p class="verdict" id="tonightVerdict">—</p>
+        <div class="countdown" id="gemCountdown" aria-label="Countdown to the Geminid peak">
+          <div class="cd"><b id="cdD">—</b><span>days</span></div>
+          <div class="cd"><b id="cdH">—</b><span>hours</span></div>
+          <div class="cd"><b id="cdM">—</b><span>mins</span></div>
+          <div class="cd"><b id="cdS">—</b><span>secs</span></div>
+        </div>
+        <p class="cd-note">Counting down to the Geminid peak — <b class="gold">Mon 14 Dec, 7:30 PM IST</b>. Best watching: 1–4 AM on the 14th, and midnight–3 AM on the 15th. Radiant: Gemini, high in the east by 2 AM.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" id="statStrip">
+      <div class="stat"><b id="statMeteors">150/hr</b><span>Peak Geminid rate under a dark sky</span><span class="sub2">Active Dec 4–20</span></div>
+      <div class="stat"><b id="statMoon">—</b><span>Moon lit tonight</span><span class="sub2" id="statMoonSub">—</span></div>
+      <div class="stat"><b id="statNext">—</b><span>Next sky event</span><span class="sub2" id="statNextSub">—</span></div>
