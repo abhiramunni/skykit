@@ -557,3 +557,73 @@ function $(id){ return document.getElementById(id); }
 
 /* ================= moon math ================= */
 function moonAge(date){
+  var jd = date.getTime()/86400000 + 2440587.5;
+  var a = (jd - EPOCH_JD) % SYNODIC;
+  if(a < 0) a += SYNODIC;
+  return a;
+}
+function moonPhaseName(age){
+  if(age < 1.84 || age >= 27.68) return "New Moon";
+  if(age < 5.53) return "Waxing Crescent";
+  if(age < 9.22) return "First Quarter";
+  if(age < 12.91) return "Waxing Gibbous";
+  if(age < 16.61) return "Full Moon";
+  if(age < 20.30) return "Waning Gibbous";
+  if(age < 23.99) return "Last Quarter";
+  return "Waning Crescent";
+}
+function moonIllum(age){ return (1 - Math.cos(2*Math.PI*age/SYNODIC))/2; }
+function moonPath(age){
+  /* lit portion of a 116px disc, waxing lit on right, waning on left */
+  var r = 58, cx = 66, cy = 66;
+  var frac = moonIllum(age);
+  var waxing = age < SYNODIC/2;
+  var k = Math.abs(Math.cos(2*Math.PI*age/SYNODIC)); /* 1 at new/full, 0 at quarters */
+  var rx = Math.max(1, r*k);
+  var outer = waxing ? "M "+cx+" "+(cy-r)+" A "+r+" "+r+" 0 0 1 "+cx+" "+(cy+r) : "M "+cx+" "+(cy-r)+" A "+r+" "+r+" 0 0 0 "+cx+" "+(cy+r);
+  var inner = waxing ? " A "+rx+" "+r+" 0 0 "+(frac>0.5?0:1)+" "+cx+" "+(cy-r) : " A "+rx+" "+r+" 0 0 "+(frac>0.5?1:0)+" "+cx+" "+(cy-r);
+  if(frac < 0.02) return "";
+  if(frac > 0.98) return "M "+cx+" "+(cy-r)+" A "+r+" "+r+" 0 1 0 "+cx+" "+(cy+r)+" A "+r+" "+r+" 0 1 0 "+cx+" "+(cy-r)+" Z";
+  return outer + inner + " Z";
+}
+function nextNewMoon(from){
+  var age = moonAge(from);
+  var days = SYNODIC - age;
+  return new Date(from.getTime() + days*86400000);
+}
+function nextFullMoon(from){
+  var age = moonAge(from);
+  var target = 14.765;
+  var days = (target - age + SYNODIC) % SYNODIC;
+  if(days < 0.5) days += SYNODIC;
+  return new Date(from.getTime() + days*86400000);
+}
+
+/* ================= render ================= */
+function renderTonight(){
+  var now = new Date();
+  var age = moonAge(now);
+  var ill = moonIllum(age);
+  var name = moonPhaseName(age);
+  $("moonPhase").textContent = name;
+  $("moonIllum").textContent = Math.round(ill*100) + "% lit · " + age.toFixed(1) + " days old";
+  $("topMoon").textContent = name;
+  var path = moonPath(age);
+  $("moonLit").setAttribute("d", path);
+  $("statMoon").textContent = Math.round(ill*100) + "%";
+  var nn = nextNewMoon(now), nf = nextFullMoon(now);
+  $("statMoonSub").textContent = "New Moon " + fmtDate(todayStr(nn)) + " · Full " + fmtDate(todayStr(nf));
+  var verdict;
+  if(now < new Date("2026-12-14T23:59:00+05:30") && ill < 0.30){
+    verdict = "Dark skies tonight — the Moon is only <b>" + Math.round(ill*100) + "% lit</b>, and the Geminids are already active. Even from a terrace you should catch a few streaks an hour; from a dark hill, dozens.";
+  } else if(ill < 0.30){
+    verdict = "Dark skies tonight — the Moon is only <b>" + Math.round(ill*100) + "% lit</b>. Faint stars, the Milky Way from outside the city, and any meteor shower on will show well.";
+  } else if(ill < 0.65){
+    verdict = "A half-lit Moon tonight — bright enough to wash out the faintest stars, but the planets and the big constellations are unaffected. Best viewing is before moonrise or after it sets.";
+  } else {
+    verdict = "A bright Moon tonight (" + Math.round(ill*100) + "% lit) — lovely to look at itself, but it drowns faint stars and meteors. Tonight is a Moon-and-planets night: study the craters, then spot Saturn and Jupiter.";
+  }
+  $("tonightVerdict").innerHTML = verdict;
+  var next = nextEvent(now);
+  if(next){
+    var dd = Math.ceil((new Date(next.d+"T12:00:00+05:30") - now)/86400000);
