@@ -902,3 +902,85 @@ function wire(){
     state.tonight = 0; save(); renderLog(); renderCounter();
     toast("Night saved to your log.");
     var el = $("logsec"); if(el && el.scrollIntoView) { try{ el.scrollIntoView({behavior:"smooth"}); }catch(e){} }
+  });
+  $("addLog").addEventListener("click", function(){
+    var d = $("logDate").value || todayStr();
+    var place = $("logPlace").value.trim() || "Somewhere under the sky";
+    var saw = $("logSaw").value.trim() || "Looked up";
+    var m = Math.max(0, Math.min(999, parseInt($("logMeteors").value, 10) || 0));
+    state.logs.unshift({id:"u"+Date.now(), date:d, place:place, saw:saw, meteors:m, sample:false});
+    save(); renderLog();
+    $("logPlace").value = ""; $("logSaw").value = ""; $("logMeteors").value = "0";
+    toast("Night added to your log.");
+  });
+  $("copySummary").addEventListener("click", function(){
+    var now = new Date(), age = moonAge(now), ill = moonIllum(age);
+    var t = logTotals();
+    var rem = Object.keys(state.reminders).length;
+    var txt = "My SkyKit summary — " + fmtDate(todayStr()) + "\n" +
+      "Moon tonight: " + moonPhaseName(age) + ", " + Math.round(ill*100) + "% lit\n" +
+      "Geminid peak: Mon 14 Dec, 7:30 PM IST (up to 150/hr, best 1–4 AM)\n" +
+      "Meteors counted in my log: " + t.total + " across " + t.nights + " nights\n" +
+      "Sky reminders set: " + rem + "\n" +
+      "Next event: " + (nextEvent(now) ? nextEvent(now).t + " (" + nextEvent(now).d + ")" : "—") + "\n" +
+      "Made with SkyKit — https://abhiramunni.github.io/skykit/";
+    copyText(txt, "Sky summary copied.");
+  });
+  $("removeSamples").addEventListener("click", function(){
+    if(!state.samples){ toast("No sample entries left."); return; }
+    state.logs = state.logs.filter(function(l){ return !l.sample; });
+    state.samples = false; save(); renderLog();
+    toast("Sample entries removed.");
+  });
+  var eraseArmed = false, eraseTimer = null;
+  $("eraseAll").addEventListener("click", function(){
+    if(!eraseArmed){
+      eraseArmed = true;
+      this.textContent = "Tap again to erase everything";
+      eraseTimer = setTimeout(function(){ eraseArmed = false; $("eraseAll").textContent = "Erase everything"; }, 4000);
+      return;
+    }
+    clearTimeout(eraseTimer); eraseArmed = false;
+    this.textContent = "Erase everything";
+    try{ localStorage.removeItem(LS_KEY); }catch(e){}
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    state.seen = true; state.samples = false; state.logs = [];
+    save();
+    renderEvents(); renderBring(); renderLog(); renderCounter();
+    toast("Everything erased. Fresh sky.");
+  });
+}
+function copyText(txt, msg){
+  function done(){ toast(msg); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); });
+  } else { fallbackCopy(txt); done(); }
+}
+function fallbackCopy(txt){
+  var ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ================= boot ================= */
+renderTonight();
+renderPlanets();
+renderEvents();
+renderBring();
+renderConsts();
+renderEscapes();
+renderGear();
+renderGuides();
+renderLog();
+renderCounter();
+tickCountdown();
+setInterval(tickCountdown, 1000);
+setInterval(renderTonight, 60000);
+drawStars();
+wire();
+if(state.seen){ $("intro").style.display = "none"; }
+</script>
+</body>
+</html>
