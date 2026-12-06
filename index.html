@@ -513,3 +513,47 @@ var GEAR = [
 
 var GUIDES = [
   {q:"Why do stars twinkle but planets don't?", a:"Starlight is a pinpoint. As it crosses kilometres of churning air, it gets bent this way and that, so the point seems to flicker. Planets are tiny discs, not points — light from across the disc averages out, so they shine steady. That's the whole trick: twinkle = star, steady = planet."},
+  {q:"What exactly is a shooting star?", a:"A speck of dust or rock, usually no bigger than a grain of sand, hitting our air at 35 km a second and burning up about 90 km overhead. The Geminids come from crumbs shed by an odd little rock called 3200 Phaethon. One streak = one grain, gone in under a second. Nothing lands on you."},
+  {q:"How do I read the Moon's phase?", a:"The Moon shows us how much of its sunlit half faces Earth. New: nothing (it's between us and the Sun). Then a crescent grows — waxing — to half (first quarter), to full, then shrinks — waning — back to new. One full cycle takes 29.5 days. SkyKit works it out from the date, so the dial on this page is always right."},
+  {q:"Why 20 minutes in the dark?", a:"Your eyes switch to night mode slowly. The chemical that lets you see faint stars (rhodopsin) rebuilds over about 20–30 minutes in darkness — and one glance at a white phone screen bleaches it away in a second. Use a red torch: red light doesn't reset your night vision. That's why astronomers use red."},
+  {q:"Can I see anything from a lit city terrace?", a:"Yes — the Moon, the planets, Orion, the Pleiades, and the brightest Geminids. What you lose is the faint stuff: the Milky Way, dim meteors, galaxies. A terrace with the streetlight behind a wall, or a rooftop, helps a lot. For the full show, one hour's drive out changes everything."},
+  {q:"How do I use a star chart?", a:"Hold it above your head, not in front of you — the sky is a ceiling, not a wall. Turn the chart until the direction you're facing is at the bottom edge. Stars near the chart's centre are overhead. Start with one constellation you know (Orion), then hop to the next using the steps in SkyKit's finder."}
+];
+
+var BRING = ["Warm jacket — it gets cold after midnight","A blanket or mat to lie on","Flask of chai or hot chocolate","Red torch (or phone on red-filter mode)","Binoculars, if you have them","Phone charged, for the meteor counter","Snacks — watching is hungry work","A friend — meteors are better shared"];
+
+var DEFAULT_STATE = {
+  seen:false, samples:true,
+  logs:[{id:"s1", date:"2026-12-05", place:"Nandi Hills viewpoint", saw:"Orion, Jupiter, 12 early Geminids", meteors:12, sample:true}],
+  reminders:{}, bring:{}, tonight:0, tonightDate:""
+};
+var LS_KEY = "skykit-v1";
+var state = load();
+
+function load(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    var s = JSON.parse(raw);
+    if(!s.logs) s.logs = [];
+    if(!s.reminders) s.reminders = {};
+    if(!s.bring) s.bring = {};
+    if(typeof s.tonight !== "number") s.tonight = 0;
+    return s;
+  }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function todayStr(d){
+  d = d || new Date();
+  var m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+  return d.getFullYear()+"-"+m+"-"+day;
+}
+function fmtDate(ds){
+  var p = ds.split("-"); var d = new Date(+p[0], +p[1]-1, +p[2]);
+  return d.toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short"});
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function $(id){ return document.getElementById(id); }
+
+/* ================= moon math ================= */
+function moonAge(date){
