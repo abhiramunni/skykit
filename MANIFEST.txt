@@ -1,0 +1,7 @@
+SkyKit — Tonight's Sky, Made Simple
+Live: https://abhiramunni.github.io/skykit/
+index-publish.html: 68394 bytes, ends with </html>
+index.html (assembled, base64 photos): 1368001 bytes
+Photos: skykit-hero.webp (442370 bytes), skykit-flatlay.webp (532326 bytes)
+QA: 73/73 jsdom assertions, node --check OK, zero uncaught JS errors
+Chunks: pubchunks/p01-p20, reassembly byte-identical to index-publish.html
