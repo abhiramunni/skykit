@@ -627,3 +627,70 @@ function renderTonight(){
   var next = nextEvent(now);
   if(next){
     var dd = Math.ceil((new Date(next.d+"T12:00:00+05:30") - now)/86400000);
+    $("statNext").textContent = dd <= 0 ? "Tonight" : (dd === 1 ? "Tomorrow" : "In " + dd + " days");
+    $("statNextSub").textContent = next.t;
+  }
+}
+function nextEvent(now){
+  var t = todayStr(now);
+  for(var i=0;i<EVENTS.length;i++){ if(EVENTS[i].d >= t) return EVENTS[i]; }
+  return null;
+}
+function tickCountdown(){
+  var diff = GEM_PEAK - new Date();
+  if(diff < 0){ $("cdD").textContent = "0"; $("cdH").textContent = "0"; $("cdM").textContent = "0"; $("cdS").textContent = "0"; return; }
+  var s = Math.floor(diff/1000);
+  $("cdD").textContent = Math.floor(s/86400);
+  $("cdH").textContent = String(Math.floor(s%86400/3600)).padStart(2,"0");
+  $("cdM").textContent = String(Math.floor(s%3600/60)).padStart(2,"0");
+  $("cdS").textContent = String(s%60).padStart(2,"0");
+}
+function renderPlanets(){
+  $("planetRail").innerHTML = PLANETS.map(function(p){
+    return '<article class="pcard"><div class="pdot" style="background:'+p.color+'22;color:'+p.color+';border:1px solid '+p.color+'55">'+p.sym+'</div>'+
+    '<h3>'+p.name+'</h3><div class="when">'+p.when+'</div><p>'+p.text+'</p>'+
+    '<div class="meta"><span>Brightness <b>'+p.mag+'</b></span><span>'+p.gear+'</span></div></article>';
+  }).join("");
+}
+function renderEvents(){
+  var now = new Date(), t = todayStr(now);
+  $("eventSpine").innerHTML = EVENTS.map(function(ev){
+    var cls = ev.d < t ? "past" : (ev.d === t ? "tonight" : "");
+    var p = ev.d.split("-");
+    var dayNum = +p[2], mon = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][+p[1]-1];
+    var when = ev.d < t ? "Done" : (ev.d === t ? "Tonight" : "In " + Math.ceil((new Date(ev.d+"T12:00:00+05:30")-now)/86400000) + " days");
+    var on = !!state.reminders[ev.d+"|"+ev.t];
+    return '<div class="ev '+cls+'"><div class="ev-card"><div class="ev-date"><b>'+dayNum+'</b><span>'+mon+' · '+when+'</span></div>'+
+    '<div class="ev-body"><h3>'+esc(ev.t)+'</h3><p>'+esc(ev.s)+'</p>'+
+    '<div class="ev-foot"><span class="pill">'+esc(ev.tag)+'</span>'+
+    '<button class="remind-btn'+(on?" on":"")+'" data-ev="'+esc(ev.d+"|"+ev.t)+'" type="button">'+(on?"Reminder set":"Remind me")+'</button></div></div></div></div>';
+  }).join("");
+  var btns = document.querySelectorAll(".remind-btn");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      var k = this.getAttribute("data-ev");
+      if(state.reminders[k]){ delete state.reminders[k]; toast("Reminder removed."); }
+      else { state.reminders[k] = true; toast("Reminder set — check SkyKit on the day."); }
+      save(); renderEvents();
+    });
+  }
+}
+function renderBring(){
+  var done = 0;
+  $("bringList").innerHTML = BRING.map(function(item, i){
+    var d = !!state.bring[i];
+    if(d) done++;
+    return '<li class="'+(d?"done":"")+'"><input type="checkbox" data-bring="'+i+'"'+(d?" checked":"")+' aria-label="Pack: '+esc(item)+'"><span>'+esc(item)+'</span></li>';
+  }).join("");
+  var ring = $("bringRing");
+  ring.style.strokeDashoffset = String(97.4 * (1 - done/BRING.length));
+  $("bringText").textContent = done + " of " + BRING.length + " packed" + (done === BRING.length ? " — you're ready. Go look up." : "");
+  var boxes = document.querySelectorAll("[data-bring]");
+  for(var i=0;i<boxes.length;i++){
+    boxes[i].addEventListener("change", function(){
+      state.bring[this.getAttribute("data-bring")] = this.checked;
+      save(); renderBring();
+    });
+  }
+}
+function renderConsts(){
