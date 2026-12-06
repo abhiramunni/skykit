@@ -319,3 +319,48 @@ footer{margin-top:64px;border-top:1px solid var(--line-soft);padding:28px 0 40px
       <div class="stat"><b id="statMeteors">150/hr</b><span>Peak Geminid rate under a dark sky</span><span class="sub2">Active Dec 4–20</span></div>
       <div class="stat"><b id="statMoon">—</b><span>Moon lit tonight</span><span class="sub2" id="statMoonSub">—</span></div>
       <div class="stat"><b id="statNext">—</b><span>Next sky event</span><span class="sub2" id="statNextSub">—</span></div>
+      <div class="stat"><b id="statSeen">0</b><span>Meteors you’ve counted</span><span class="sub2" id="statSeenSub">in your log</span></div>
+    </div>
+
+    <section id="planets">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Tonight’s planets</h2></div>
+      <p class="sec-sub">Four planets are out this December — no telescope needed for any of them. Look in the direction shown, at the time shown, and the brightest steady light there is your planet. Stars twinkle; planets don’t.</p>
+      <div class="rule"></div>
+      <div class="rail" id="planetRail"></div>
+      <p class="small muted">Brightness (magnitude) from NASA JPL Horizons for Dec 2026: lower means brighter. Mercury is lost in the Sun’s glare from about Dec 5 — skip it this month.</p>
+    </section>
+
+    <section id="events">
+      <div class="sec-head"><span class="sec-num">02</span><h2>December’s sky, day by day</h2></div>
+      <p class="sec-sub">Every date worth stepping outside for, from tonight to New Year’s Eve. Tap “Remind me” and SkyKit keeps the date on this device — no account, no notifications service, just your own list.</p>
+      <div class="rule"></div>
+      <div class="timeline" id="eventSpine"></div>
+    </section>
+
+    <section id="watch">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Meteor watch — the Geminids</h2></div>
+      <p class="sec-sub">The Geminids are the most reliable shower of the year, and 2026 is a gift: the Moon is a thin crescent that sets before the best hours, so the sky is properly dark. No equipment. Just lie back and look up.</p>
+      <div class="rule"></div>
+      <div class="watch">
+        <div>
+          <h3>Your meteor counter</h3>
+          <p>On the night, tap the button every time you see one streak. It keeps the count for the night, and you can save the night to your log when you’re done. Under a truly dark sky, patient watchers see one every 30–40 seconds at the peak.</p>
+          <ul class="bring" id="bringList"></ul>
+          <div class="ring-wrap">
+            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(246,238,218,.15)" stroke-width="3.5"/><circle id="bringRing" cx="18" cy="18" r="15.5" fill="none" stroke="#e8a33d" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" transform="rotate(-90 18 18)"/></svg>
+            <span id="bringText">0 of 8 packed</span>
+          </div>
+        </div>
+        <div class="meter-big">
+          <div class="count" id="meteorCount">0</div>
+          <div class="lbl">meteors seen tonight</div>
+          <button class="tap-btn" id="meteorTap" type="button">I saw one — tap</button>
+          <button class="btn ghost small" id="saveNight" type="button" style="margin-top:10px;width:100%">Save this night to my log</button>
+          <button class="btn ghost small" id="resetNight" type="button" style="margin-top:8px;width:100%">Reset counter</button>
+          <p class="tiny faint" style="margin-top:14px">Tip: give your eyes 20 minutes in the dark before counting. Phone screens ruin night vision — use the red torch, not your flashlight.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="constellations">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Find it in the sky</h2></div>
