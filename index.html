@@ -75,3 +75,45 @@ header.top{position:sticky;top:0;z-index:90;background:rgba(22,14,7,.88);backdro
 .tonight-card{background:linear-gradient(160deg,#2e1f0d,#221505 70%);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center}
 .moon-dial{text-align:center}
 .moon-dial svg{width:132px;height:132px}
+.moon-dial .ph{font-family:'Fraunces',serif;font-size:19px;font-weight:700;color:var(--cream);margin-top:6px}
+.moon-dial .il{font-size:13px;color:var(--ink-dim)}
+.tonight-body h2{font-size:26px;color:var(--cream)}
+.tonight-body .verdict{margin-top:8px;font-size:15px;color:var(--ink-dim)}
+.tonight-body .verdict b{color:var(--gold)}
+.countdown{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.cd{background:rgba(22,14,7,.6);border:1px solid var(--line-soft);border-radius:14px;padding:10px 14px;min-width:78px;text-align:center}
+.cd b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--gold);line-height:1}
+.cd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.cd-note{font-size:13px;color:var(--ink-dim);margin-top:12px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.stat{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:28px;color:var(--cream);line-height:1.05}
+.stat span{font-size:12.5px;color:var(--ink-dim)}
+.stat .sub2{font-size:12px;color:var(--gold);margin-top:4px;display:block}
+/* sections */
+section{margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-num{font-family:'Fraunces',serif;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.08em}
+.sec-head h2{font-size:30px;color:var(--cream)}
+.sec-sub{color:var(--ink-dim);font-size:15px;max-width:640px;margin-top:6px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px 0 22px;opacity:.6}
+/* planets rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:14px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.pcard{scroll-snap-align:start;background:var(--panel);border:1px solid var(--line-soft);border-radius:18px;padding:18px;position:relative}
+.pcard .pdot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:800;font-size:20px;margin-bottom:12px}
+.pcard h3{font-size:20px;color:var(--cream)}
+.pcard .when{font-size:13px;color:var(--gold);font-weight:600;margin:4px 0 8px}
+.pcard p{font-size:14px;color:var(--ink-dim)}
+.pcard .meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-faint)}
+.pcard .meta b{color:var(--ink-dim)}
+/* events timeline */
+.timeline{position:relative;margin-left:8px;padding-left:30px}
+.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold),var(--terra),rgba(198,91,51,.15))}
+.ev{position:relative;padding:0 0 22px}
+.ev:before{content:"";position:absolute;left:-30px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--night);border:3px solid var(--gold)}
+.ev.past:before{border-color:var(--ink-faint);background:var(--ink-faint)}
+.ev.tonight:before{background:var(--gold);box-shadow:0 0 0 5px rgba(232,163,61,.25)}
+.ev-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:16px 18px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
